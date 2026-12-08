@@ -106,11 +106,12 @@ tar -xzf lenovo_tab_\(tb311fu\)_opensource_zui_16.0.10.033_stable_version.tgz
 cd kernel-6.6
 ```
 
-### Option B: Community Reference Repository
+### Option B: Bringup Repository (Defconfigs, Patches & Boot Vector Tooling)
 ```bash
-git clone https://github.com/arthurpatrociniofernandes9-ai/kernel_lenovo_TB311FU.git -b main
-cd kernel_lenovo_TB311FU
+git clone https://github.com/BangerSoul/android_kernel_lenovo_poplar.git -b lineage-21.0
+cd android_kernel_lenovo_poplar
 ```
+This repository ships the verified `tb311fu_defconfig`, hardware patches (`patches/`), and `tools/assemble_boot_vector.py` to apply cleanly on top of Lenovo's official GPL `kernel-6.6` archive (`Option A`).
 
 ---
 
@@ -373,7 +374,7 @@ fastboot reboot
 
 | Component | Repository | Manifest / Workspace Path |
 |---|---|---|
-| **Project Hub & Research** | [`BangerSoul/ArrowOS-TB311FU`](https://github.com/BangerSoul/ArrowOS-TB311FU) | `/` |
+| **Project Hub & Research** | [`BangerSoul/TB311FU`](https://github.com/BangerSoul/TB311FU) | `/` |
 | **Device Tree** | [`BangerSoul/android_device_lenovo_poplar`](https://github.com/BangerSoul/android_device_lenovo_poplar) | `device/lenovo/poplar` |
 | **Proprietary Vendor Blobs** | [`BangerSoul/proprietary_vendor_lenovo_poplar`](https://github.com/BangerSoul/proprietary_vendor_lenovo_poplar) | `vendor/lenovo/poplar` |
 | **Kernel Config & Boot Tooling** | [`BangerSoul/android_kernel_lenovo_poplar`](https://github.com/BangerSoul/android_kernel_lenovo_poplar) | `kernel/lenovo/poplar` |
@@ -384,4 +385,15 @@ git clone https://github.com/BangerSoul/android_kernel_lenovo_poplar.git -b line
 git remote -v
 git push -u origin lineage-21.0
 ```
+
+---
+
+## 11. Maintainer & Credits
+
+- **Maintainer:** Azmathulla Shaik ([@BangerSoul](https://github.com/BangerSoul))
+- **Credits:**
+  - The Linux Kernel Organization & Android Common Kernel (GKI 2.0 `android15-6.6`) contributors
+  - Lenovo Group Limited (TB311FU GPL open-source kernel release & stock firmware baseline)
+  - MediaTek Inc. (MT6768 / MT8786 platform & connectivity drivers)
+  - The LineageOS Project (`lineage-21.0`) & The Android Open Source Project (AOSP)
 

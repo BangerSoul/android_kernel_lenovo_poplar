@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Azmathulla Shaik (@BangerSoul)
+# SPDX-License-Identifier: GPL-2.0-only
 """
 tools/assemble_boot_vector.py - Android Boot Header v4 AVB 2.0 Boot Vector Assembler & Cryptographic Auditor
 Target Device: Lenovo Tab (TB311FU / poplar, MediaTek MT8786 / Helio G85)
@@ -131,6 +133,7 @@ def extract_kernel_payload(kernel_source: Optional[str | Path] = None) -> bytes:
     candidates.extend([
         Path("arch/arm64/boot/Image.gz"),
         Path("arch/arm64/boot/Image"),
+        Path(r"C:\ProgramData\RSA\Download\RomFiles\TB311FU_ROW_OPEN_USER_M1457.5_W_ZUI_17.5.36.417\image\boot.img"),
         Path(r"C:\ProgramData\RSA\Download\RomFiles\TB311FU_ROW_OPEN_USER_M1457.5_W_ZUI_17.5.36.508_ST_261024\TB311FU_ROW_OPEN_USER_M1457.5_W_ZUI_17.5.36.508_ST_261024\image\boot.img"),
         Path("stock_boot.img"),
     ])
@@ -205,6 +208,7 @@ def extract_oem_vbmeta_block(stock_boot_source: Optional[str | Path] = None) -> 
         candidates.append(Path(stock_boot_source))
 
     candidates.extend([
+        Path(r"C:\ProgramData\RSA\Download\RomFiles\TB311FU_ROW_OPEN_USER_M1457.5_W_ZUI_17.5.36.417\image\boot.img"),
         Path(r"C:\ProgramData\RSA\Download\RomFiles\TB311FU_ROW_OPEN_USER_M1457.5_W_ZUI_17.5.36.508_ST_261024\TB311FU_ROW_OPEN_USER_M1457.5_W_ZUI_17.5.36.508_ST_261024\image\boot.img"),
         Path("stock_boot.img"),
     ])
